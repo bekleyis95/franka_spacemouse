@@ -21,6 +21,20 @@ def generate_nodes(context):
     configs = load_yaml(config_file)
     nodes = []
     for item_name, config in configs.items():
+        node_params = {
+            "operator_position_front": config["operator_position_front"],
+            "device_path": str(config["device_path"]),
+        }
+        
+        if "transformation_matrix" in config:
+            node_params["transformation_matrix"] = config["transformation_matrix"]
+        
+        if "linear_scale" in config:
+            node_params["linear_scale"] = config["linear_scale"]
+        
+        if "angular_scale" in config:
+            node_params["angular_scale"] = config["angular_scale"]
+        
         nodes.append(
             Node(
                 package="spacemouse_publisher",
@@ -28,10 +42,7 @@ def generate_nodes(context):
                 name="spacemouse_publisher",
                 namespace=str(config["namespace"]),
                 output="screen",
-                parameters=[
-                    {"operator_position_front": config["operator_position_front"]},
-                    {"device_path": str(config["device_path"])},
-                ],
+                parameters=[node_params],
             )
         )
 
